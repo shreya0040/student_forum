@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center">Communities</h1>
+    <div class="row">
+        {% for community in communities %}
+            <div class="col-md-4">
+                <div class="card mb-4 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ community.name }}</h5>
+                        <p class="card-text">{{ community.description|truncatewords:20 }}</p>
+                        
+                        <!-- View Community: Accessible to everyone -->
+                        <a href="{% url 'community_detail' community.pk %}" class="btn btn-outline-info w-100 mb-2">View Community</a>
+
+                        {% if user.is_authenticated %}
+                            <!-- If logged in, show Join/Unjoin buttons -->
+                            {% if community in user.joined_communities.all %}
+                                <a href="{% url 'unjoin_community' community.pk %}" class="btn btn-danger w-100">Unjoin Community</a>
+                            {% else %}
+                                <a href="{% url 'join_community' community.pk %}" class="btn btn-primary w-100">Join Community</a>
+                            {% endif %}
+                        {% else %}
+                           {% comment %} if not logged in, redirect to login page {% endcomment %}
+                            <a href="{% url 'login' %}?next={% url 'join_community' community.pk %}" class="btn btn-primary w-100">Join Community</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

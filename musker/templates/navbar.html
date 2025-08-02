@@ -1,0 +1,80 @@
+{% load static %}
+
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #2c3e50;">
+  <div class="container-fluid d-flex align-items-center">
+
+    <!-- Logo (Left) -->
+    <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}" style="min-width: 120px;">
+      <img src="{% static 'images/logo.png' %}" alt="Logo" width="40" height="40" class="me-2">
+      <span class="text-white fw-bold fs-4 d-none d-lg-inline">KhEC Forum</span>
+    </a>
+
+    <!-- Search Bar (Center) -->
+    <form method="POST" action="{% url 'search' %}" class="mx-auto flex-grow-1" style="max-width: 500px; min-width: 150px;">
+      {% csrf_token %}
+      <div class="input-group">
+        <input
+          class="form-control"
+          type="search"
+          name="search"
+          placeholder="Search..."
+          aria-label="Search"
+          style="min-width: 0;"
+        >
+        <button class="btn btn-outline-light" type="submit">
+          <i class="bi bi-search"></i>
+        </button>
+      </div>
+    </form>
+
+    <!-- Toggle Button (Right) -->
+    <button
+      class="navbar-toggler ms-3"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+      style="z-index: 1051;"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible Nav Links -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent" style="min-width: 200px;">
+      <ul class="navbar-nav align-items-center">
+
+        {% if user.is_authenticated %}
+        <li class="nav-item me-2">
+          <a class="nav-link" href="{% url 'notifications' %}">
+            <i class="bi bi-bell" style="font-size: 1.4rem; color: #fff;"></i>
+            <span class="d-lg-none">Notifications</span>
+          </a>
+        </li>
+        {% endif %}
+
+        <li class="nav-item"><a class="nav-link" href="{% url 'community_list' %}">Communities</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'create_community' %}">Create Community</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'profile_list' %}">Find Friends</a></li>
+
+        {% if user.is_authenticated %}
+        <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}">Logout</a></li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'profile' request.user.id %}">
+            {% if user.profile.profile_image %}
+              <img src="{{ user.profile.profile_image.url }}" class="rounded-circle border border-white shadow-sm" width="40" height="40" style="object-fit: cover;">
+            {% else %}
+              <img src="{% static 'images/default_profile_pic.png' %}" class="rounded-circle border border-white shadow-sm" width="40" height="40" style="object-fit: cover;">
+            {% endif %}
+          </a>
+        </li>
+        {% else %}
+        <li class="nav-item"><a class="nav-link" href="{% url 'register' %}">Register</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Login</a></li>
+        {% endif %}
+      </ul>
+    </div>
+
+  </div>
+</nav>

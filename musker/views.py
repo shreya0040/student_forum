@@ -165,7 +165,7 @@ def register_user(request):
             password = form.cleaned_data['password1']
 
             # Optional: If you have a Profile model linked via OneToOneField
-            Profile.objects.create(user=user)  # ✅ user, not user.id
+            Profile.objects.create(user=user)  # user, not user.id
 
             # Authenticate and login
             user = authenticate(username=username, password=password)

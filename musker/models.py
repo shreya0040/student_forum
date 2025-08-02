@@ -75,7 +75,7 @@ def create_profile(sender, instance, created, **kwargs):
         user_profile.save()
 
 # Connect the signal to the User model
-post_save.connect(create_profile, sender=User)
+# post_save.connect(create_profile, sender=User)
 
 
 class Notification(models.Model):
